@@ -164,5 +164,7 @@
         </div>
     </main>
 
+    <x-form-loading />
+    <x-notif-modal />
 </body>
 </html>

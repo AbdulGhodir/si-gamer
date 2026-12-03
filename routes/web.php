@@ -15,6 +15,11 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/register', [AuthController::class, 'registerForm'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+
+    Route::get('/lupa-password', [AuthController::class, 'forgotPasswordForm'])->name('password.request');
+    Route::post('/lupa-password', [AuthController::class, 'checkResetEmail'])->name('password.check_email');
+    Route::get('/reset-password', [AuthController::class, 'resetPasswordForm'])->name('password.reset_form');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

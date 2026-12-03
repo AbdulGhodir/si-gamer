@@ -102,6 +102,12 @@
 
     retryButton.addEventListener('click', openPayment);
 
-    window.addEventListener('load', openPayment);
+    window.addEventListener('load', () => {
+        if (document.getElementById('notif-modal')) {
+            window.addEventListener('notif:closed', openPayment, { once: true });
+        } else {
+            openPayment();
+        }
+    });
 </script>
 @endsection

@@ -138,5 +138,7 @@
     </main>
 
     <x-lucide />
+    <x-form-loading />
+    <x-notif-modal />
 </body>
 </html>
