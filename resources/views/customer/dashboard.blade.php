@@ -142,9 +142,17 @@
                         {{ $device->nama_device }}
                     </h3>
 
-                    <p class="text-xs text-[#8B7EA1] leading-relaxed line-clamp-2">
-                        {{ $device->spesifikasi }}
-                    </p>
+                    <div>
+                        <p id="spec-{{ $device->id }}" class="text-xs text-[#8B7EA1] leading-relaxed line-clamp-2">
+                            {{ $device->spesifikasi }}
+                        </p>
+                        <button type="button"
+                                id="toggle-spec-{{ $device->id }}"
+                                onclick="toggleSpec({{ $device->id }})"
+                                class="hidden mt-1 text-[11px] font-semibold text-purple-400 hover:text-purple-300 cursor-pointer">
+                            Lihat selengkapnya
+                        </button>
+                    </div>
 
                     <div class="mt-2 flex items-baseline gap-1">
                         <span class="text-xl font-bold text-white">
@@ -259,5 +267,23 @@
             }
         });
     }
+
+    function toggleSpec(id) {
+        const spec = document.getElementById('spec-' + id);
+        const btn  = document.getElementById('toggle-spec-' + id);
+
+        const isClamped = spec.classList.toggle('line-clamp-2');
+        btn.textContent = isClamped ? 'Lihat selengkapnya' : 'Sembunyikan';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('[id^="spec-"]').forEach(spec => {
+            const id  = spec.id.replace('spec-', '');
+            const btn = document.getElementById('toggle-spec-' + id);
+            if (btn && spec.scrollHeight > spec.clientHeight) {
+                btn.classList.remove('hidden');
+            }
+        });
+    });
 </script>
 @endsection

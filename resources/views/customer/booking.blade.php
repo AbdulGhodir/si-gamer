@@ -41,6 +41,7 @@
                             class="w-full bg-[#161124] border border-[#2D2442] text-white rounded-xl px-4 py-3.5 text-sm appearance-none focus:outline-none focus:border-purple-500 cursor-pointer pr-10">
                         @foreach($allDevices as $dev)
                             <option value="{{ $dev->id }}"
+                                    data-nama="{{ $dev->nama_device }}"
                                     data-harga="{{ $dev->harga_per_jam }}"
                                     {{ $selectedUnit && $selectedUnit->nama_device === $dev->nama_device ? 'selected' : '' }}>
                                 {{ $dev->nama_device }} (Rp {{ number_format($dev->harga_per_jam, 0, ',', '.') }}/jam)
@@ -75,13 +76,23 @@
                         Jam Mulai
                     </label>
 
-                    <input type="time"
-                           name="jam"
-                           id="input-jam"
-                           value="13:00"
-                           class="w-full bg-[#161124] border border-[#2D2442] text-white rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-purple-500 cursor-pointer [&::-webkit-calendar-picker-indicator]:invert">
-                </div>
+                    <div class="relative">
+                        <select id="input-jam"
+                                name="jam"
+                                class="w-full bg-[#161124] border border-[#2D2442] text-white rounded-xl px-4 py-3.5 text-sm appearance-none focus:outline-none focus:border-purple-500 cursor-pointer pr-10">
+                            @for ($h = 0; $h < 24; $h++)
+                                @php $jamStr = str_pad($h, 2, '0', STR_PAD_LEFT) . ':00'; @endphp
+                                <option value="{{ $jamStr }}" data-hour="{{ $h }}">
+                                    {{ $jamStr }}
+                                </option>
+                            @endfor
+                        </select>
 
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-[#8B7EA1]">
+                            <i class="ph ph-caret-down text-base"></i>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -127,15 +138,43 @@
 
             </div>
 
+            <div class="bg-[#161124] border border-[#2D2442] rounded-xl overflow-hidden">
+                <button type="button"
+                        onclick="toggleBookedList()"
+                        class="w-full p-4 flex items-center justify-between gap-2 text-left hover:bg-[#1D1630] transition-colors cursor-pointer">
+                    <div class="flex items-center gap-2 text-xs font-semibold text-white tracking-wide">
+                        <i class="ph-fill ph-clock text-red-400 text-base"></i>
+                        <span>Jam Sudah Dibooking</span>
+                        <span id="booked-count" class="px-2 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-300 text-[11px] font-bold">
+                            0 Jadwal
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <span id="booked-date-label" class="text-[11px] font-semibold text-[#8B7EA1] bg-[#130B29] border border-[#2D2442] px-2.5 py-1 rounded-lg">
+                            -
+                        </span>
+                        <i id="booked-caret" class="ph ph-caret-down text-base text-[#8B7EA1] transition-transform duration-200"></i>
+                    </div>
+                </button>
+
+                <div id="booked-list-panel" class="hidden border-t border-[#2D2442] p-4">
+                    <div class="flex flex-col gap-3">
+                        <div id="list-booked" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-h-40 overflow-y-auto pr-1">
+                            
+                        </div>
+
+                        <p class="text-[11px] text-[#8B7EA1]">
+                            Silakan pilih jam mulai dan durasi di luar rentang waktu di atas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
             @if($isMember)
                 <div class="flex items-center gap-3 bg-purple-950/30 border border-purple-500/30 text-purple-300 rounded-xl p-4 text-xs font-semibold mt-2">
                     <i class="ph-fill ph-tag text-lg shrink-0"></i>
                     <span>Diskon membership 5% otomatis diterapkan pada booking ini.</span>
-                </div>
-            @else
-                <div class="flex items-center gap-3 bg-emerald-950/30 border border-emerald-500/30 text-emerald-400 rounded-xl p-4 text-xs font-semibold mt-2">
-                    <i class="ph-fill ph-check-circle text-lg shrink-0"></i>
-                    <span>Unit tersedia pada jadwal yang dipilih.</span>
                 </div>
             @endif
 
@@ -153,7 +192,7 @@
                     <div class="flex justify-between items-center gap-4">
                         <span class="text-[#8B7EA1]">Unit</span>
                         <span id="summary-unit" class="font-bold text-white text-right">
-                            {{ $selectedUnit }}
+                            {{ $selectedUnit?->nama_device ?? '' }}
                         </span>
                     </div>
 
@@ -217,7 +256,7 @@
         const durasiSelect = document.getElementById('select-durasi');
 
         const selectedOption = unitSelect.options[unitSelect.selectedIndex];
-        const unitName = selectedOption.value;
+        const unitName = selectedOption.dataset.nama;
         const hargaPerJam = parseInt(selectedOption.dataset.harga) || 0;
         const durasi = parseInt(durasiSelect.value) || 1;
 
@@ -241,5 +280,88 @@
     }
 
     document.addEventListener('DOMContentLoaded', updateSummary);
+
+    function toggleBookedList() {
+        const panel = document.getElementById('booked-list-panel');
+        const caret = document.getElementById('booked-caret');
+
+        panel.classList.toggle('hidden');
+        caret.classList.toggle('rotate-180');
+    }
+
+    const bookingActive = @json($bookingActive);
+    
+    function formatJam(dateObj, isDayEnd = false) {
+        if (isDayEnd) return '24:00';
+        const h = String(dateObj.getHours()).padStart(2, '0');
+        const m = String(dateObj.getMinutes()).padStart(2, '0');
+        return `${h}:${m}`;
+    }
+
+    function renderBookedSlots() {
+        const deviceId = parseInt(document.getElementById('select-unit').value);
+        const tanggal  = document.getElementById('input-tanggal').value;
+        const countEl = document.getElementById('booked-count');
+        const dateEl  = document.getElementById('booked-date-label');
+        const gridEl  = document.getElementById('list-booked');
+        if (!tanggal || !deviceId) return;
+
+        const dayStart = new Date(`${tanggal}T00:00:00`);
+        const dayEnd   = new Date(dayStart);
+        dayEnd.setDate(dayEnd.getDate() + 1);
+
+        dateEl.textContent = dayStart.toLocaleDateString('id-ID', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+        });
+
+        const filtered = bookingActive
+            .filter(b => {
+                if (parseInt(b.id_device) !== deviceId) return false;
+                const bStart = new Date(b.waktu_mulai.replace(' ', 'T'));
+                const bEnd   = new Date(b.waktu_selesai.replace(' ', 'T'));
+                return bStart < dayEnd && bEnd > dayStart;
+            })
+            .sort((a, b) => new Date(a.waktu_mulai.replace(' ', 'T')) - new Date(b.waktu_mulai.replace(' ', 'T')));
+        
+        countEl.textContent = `${filtered.length} Jadwal`;
+        
+        if (filtered.length === 0) {
+            gridEl.innerHTML = `
+                <div class="sm:col-span-3 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-3 py-2.5">
+                    Belum ada jadwal yang dibooking pada tanggal ini.
+                </div>
+            `;
+            return;
+        }
+
+        gridEl.innerHTML = filtered.map(b => {
+            const bStart = new Date(b.waktu_mulai.replace(' ', 'T'));
+            const bEnd   = new Date(b.waktu_selesai.replace(' ', 'T'));
+
+            const displayStart = bStart < dayStart ? dayStart : bStart;
+            const displayEnd   = bEnd > dayEnd ? dayEnd : bEnd;
+            const durasiJam    = Math.round((displayEnd - displayStart) / (1000 * 60 * 60));
+            const startText = formatJam(displayStart);
+            const endText   = formatJam(displayEnd, displayEnd.getTime() === dayEnd.getTime());
+            return `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-semibold">
+                    <div class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0"></span>
+                        <span>${startText} - ${endText}</span>
+                    </div>
+                    <span class="text-red-400/70 font-normal text-[11px] shrink-0">${durasiJam} Jam</span>
+                </div>
+            `;
+        }).join('');
+    }
+    document.getElementById('select-unit').addEventListener('change', renderBookedSlots);
+    document.getElementById('input-tanggal').addEventListener('change', renderBookedSlots);
+    document.addEventListener('DOMContentLoaded', () => {
+        updateSummary();
+        renderBookedSlots();
+    });
+    
 </script>
 @endsection

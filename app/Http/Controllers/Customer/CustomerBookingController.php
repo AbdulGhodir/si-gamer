@@ -31,10 +31,14 @@ class CustomerBookingController extends Controller
             })
             ->exists();
 
+        $bookingActive = Booking::whereNotIn('status', ['dibatalkan', 'selesai'])
+            ->get(['id_device', 'waktu_mulai', 'waktu_selesai']);
+
         return view('customer.booking', compact(
             'selectedUnit',
             'allDevices',
-            'isMember'
+            'isMember',
+            'bookingActive'
         ));
     }
 

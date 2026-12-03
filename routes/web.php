@@ -10,8 +10,7 @@ use App\Http\Controllers\Customer\CustomerProfileController;
 use App\Http\Controllers\Staff\StaffController;
 
 Route::middleware('guest')->group(function () {
-    Route::get('/', [AuthController::class, 'loginForm'])->name('login');
-    Route::get('/login', [AuthController::class, 'loginForm']);
+    Route::get('/login', [AuthController::class, 'loginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 
     Route::get('/register', [AuthController::class, 'registerForm'])->name('register');
@@ -60,8 +59,6 @@ Route::middleware(['auth', 'active.staff'])->group(function () {
     });
 
     Route::middleware('role:customer')->group(function () {
-        Route::get('/customer/dashboard', [CustomerDashboardController::class, 'index'])->name('customer.dashboard');
-
         Route::get('/customer/booking', [CustomerBookingController::class, 'booking'])->name('customer.booking');
         Route::post('/customer/booking', [CustomerBookingController::class, 'store'])->name('customer.booking.store');
         Route::get('/customer/riwayat', [CustomerBookingController::class, 'riwayat'])->name('customer.riwayat');
@@ -76,4 +73,5 @@ Route::middleware(['auth', 'active.staff'])->group(function () {
     });
 });
 
+Route::get('/', [CustomerDashboardController::class, 'index'])->name('customer.dashboard');
 Route::post('/midtrans/notification', [CustomerPaymentController::class, 'handle'])->name('midtrans.notification');

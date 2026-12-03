@@ -16,7 +16,7 @@ class AuthController extends Controller
             } else if (Auth::user()->role === 'staff') {
                 return redirect()->intended('/staff/dashboard');
             } else {
-                return redirect()->intended('/customer/dashboard');
+                return redirect()->intended(route('customer.dashboard'));
             }
         }
 
@@ -50,7 +50,7 @@ class AuthController extends Controller
             } else if ($role === 'staff') {
                 return redirect()->intended('/staff/dashboard');
             } else {
-                return redirect()->intended('/customer/dashboard');
+                return redirect()->intended(route('customer.dashboard'));
             }
         } else {
             return back()->withErrors([
@@ -66,7 +66,7 @@ class AuthController extends Controller
             } else if (Auth::user()->role === 'staff') {
                 return redirect()->intended('/staff/dashboard');
             } else {
-                return redirect()->intended('/customer/dashboard');
+                return redirect()->intended(route('customer.dashboard'));
             }
         }
 
@@ -99,7 +99,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->intended('/customer/dashboard');
+        return redirect()->intended(route('customer.dashboard'));
     }
 
     public function logout(Request $request) {

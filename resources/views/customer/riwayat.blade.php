@@ -139,12 +139,6 @@
             </button>
         </div>
 
-        <div class="w-24 h-24 mx-auto bg-white rounded-2xl p-2 flex items-center justify-center shadow-lg my-3"></div>
-
-        <p class="text-xs text-[#8B7EA1] text-center font-medium">
-            Tunjukkan QR atau Kode ini ke Kasir
-        </p>
-
         <h2 id="modal-kode" class="text-2xl font-black text-purple-400 tracking-wider text-center mt-1">
             #BK-00001
         </h2>
