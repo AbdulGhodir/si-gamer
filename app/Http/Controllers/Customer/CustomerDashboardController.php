@@ -11,14 +11,18 @@ class CustomerDashboardController extends Controller
 {
     public function index()
     {
-        if (Auth::user()->role !== 'customer') {
-            return redirect()->route('login')->with('error', 'Anda tidak memiliki akses ke halaman ini.');
+        if (Auth::user()) {
+            if (Auth::user()->role === 'admin' || Auth::user()->role === 'staff') {
+                return redirect()->route('login');
+            }
         }
 
         $devices = Device::all();
+        $categories = $devices->pluck('kategori')
+            ->filter()
+            ->unique()
+            ->values();
 
-        return view('customer.dashboard', compact(
-            'devices'
-        ));
+        return view('customer.dashboard', compact('devices', 'categories'));
     }
 }

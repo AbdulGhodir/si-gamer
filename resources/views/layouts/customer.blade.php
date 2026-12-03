@@ -112,6 +112,7 @@
 
                     </details>
 
+
                 </div>
             @else
                 <div class="flex gap-4">
