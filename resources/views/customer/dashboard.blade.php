@@ -96,7 +96,7 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="device-grid">
         @foreach($devices as $device)
-            <div class="device-card h-full min-h-[34rem] bg-[#130B29] border border-[#2D2442] hover:border-purple-500/60 rounded-2xl p-5 flex flex-col transition-colors shadow-lg"
+            <div class="device-card h-full min-h-136 bg-[#130B29] border border-[#2D2442] hover:border-purple-500/60 rounded-2xl p-5 flex flex-col transition-colors shadow-lg"
                  data-tipe="{{ $device->tipe }}" data-category="{{ $device->kategori }}">
 
                 <div class="w-full h-44 rounded-xl bg-[#0B0812] border border-[#2D2442] flex items-center justify-center mb-5">

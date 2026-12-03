@@ -1,6 +1,6 @@
 @extends('layouts.staff')
 
-@section('title', 'Status Perangkat - GameHub')
+@section('title', 'Status Perangkat - SI-GAMER')
 
 @section('content')
 <div class="mb-6">

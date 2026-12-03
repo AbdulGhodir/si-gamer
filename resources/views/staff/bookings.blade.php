@@ -1,6 +1,6 @@
 @extends('layouts.staff')
 
-@section('title', 'Daftar Booking - GameHub')
+@section('title', 'Daftar Booking - SI-GAMER')
 
 @section('content')
 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">

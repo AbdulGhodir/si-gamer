@@ -570,4 +570,42 @@ class StaffController extends Controller
 
         return back()->with('success', "Perbaikan {$namaDevice} telah diselesaikan dan perangkat kembali tersedia.");
     }
+
+    public function lookupBooking(Request $request)
+    {
+        $kode = ltrim(strtoupper(trim((string) $request->query('kode', ''))), '#');
+
+        if ($kode === '') {
+            return response()->json([
+                'message' => 'Masukkan kode booking terlebih dahulu.',
+            ], 422);
+        }
+
+        $booking = Booking::with(['user', 'device', 'payment'])
+            ->whereRaw('UPPER(kode_booking) = ?', [$kode])
+            ->first();
+
+        if (!$booking) {
+            return response()->json([
+                'message' => "Booking dengan kode {$kode} tidak ditemukan.",
+            ], 404);
+        }
+
+        $waktuMulai = Carbon::parse($booking->waktu_mulai);
+        $waktuSelesai = Carbon::parse($booking->waktu_selesai);
+
+        return response()->json([
+            'id' => $booking->id,
+            'kode_booking' => $booking->kode_booking,
+            'pelanggan' => $booking->user->nama ?? 'Pelanggan',
+            'device' => $booking->device->nama_device ?? '-',
+            'jadwal' => $waktuMulai->format('d M Y, H.i') . '–' . $waktuSelesai->format('H.i'),
+            'durasi' => $booking->durasi . ' jam',
+            'total_harga' => 'Rp' . number_format((int) ($booking->total_harga ?? $booking->subtotal ?? 0), 0, ',', '.'),
+            'status' => $booking->status,
+            'status_pembayaran' => $booking->payment->status_pembayaran ?? 'menunggu',
+            'can_checkin' => $booking->status === 'menunggu',
+            'checkin_url' => route('staff.booking.checkin', $booking->id),
+        ]);
+    }
 }

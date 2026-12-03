@@ -5,20 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GameHub - Dashboard Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body class="bg-[#0f0e17] text-gray-200 font-sans antialiased flex h-screen overflow-hidden">
 
     <aside class="w-64 bg-[#141221] border-r border-gray-800 flex flex-col justify-between hidden md:flex">
         <div>
             <div class="p-5 flex items-center gap-3 border-b border-gray-800/60">
-                <div class="bg-purple-600 p-2 rounded-lg text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="font-bold text-white text-lg tracking-wide">GameHub</h1>
-                    <p class="text-xs text-purple-400 font-medium">SI-GAMER / RENTAL SYSTEM</p>
+                <x-logo size="text-3xl" />
+
+                <div class="flex flex-col">
+                    <h1 class="text-xl font-bold text-white tracking-wide leading-none">
+                        SI-GAMER
+                    </h1>
+                    <p class="text-xs font-semibold text-[#8B7EA1]">
+                        Gaming Center
+                    </p>
                 </div>
             </div>
 

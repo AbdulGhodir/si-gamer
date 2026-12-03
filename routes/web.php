@@ -46,6 +46,7 @@ Route::middleware(['auth', 'active.staff'])->group(function () {
         Route::get('/staff/bookings', [StaffController::class, 'bookings'])->name('staff.bookings');
         Route::get('/staff/sessions', [StaffController::class, 'sessions'])->name('staff.sessions');
         Route::get('/staff/booking/walk-in', [StaffController::class, 'walkIn'])->name('staff.booking.walkin');
+        Route::get('/staff/booking/lookup', [StaffController::class, 'lookupBooking'])->name('staff.booking.lookup');
         Route::get('/staff/devices', [StaffController::class, 'devices'])->name('staff.devices');
         Route::get('/staff/maintenance', [StaffController::class, 'maintenance'])->name('staff.maintenance');
         Route::post('/staff/booking/{id}/check-in', [StaffController::class, 'checkIn'])->name('staff.booking.checkin');

@@ -8,17 +8,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body class="bg-[#0b0c10] text-slate-200 font-sans min-h-screen flex">
     <aside class="w-64 bg-[#12131a] border-r border-slate-800/80 flex flex-col justify-between shrink-0 min-h-screen sticky top-0 h-screen">
         <div>
             <div class="p-6 flex items-center space-x-3 border-b border-slate-800/60">
-                <div class="w-9 h-9 rounded-xl bg-purple-600 flex items-center justify-center text-white shadow-lg shadow-purple-600/30">
-                    <i class="fa-solid fa-gamepad text-lg"></i>
-                </div>
-                <div>
-                    <h1 class="font-bold text-white tracking-wide text-base leading-tight">GameHub</h1>
-                    <p class="text-[10px] text-slate-400 font-medium tracking-wider uppercase">SI-GAMER / RENTAL SYSTEM</p>
+                <x-logo size="text-3xl" />
+
+                <div class="flex flex-col">
+                    <h1 class="text-xl font-bold text-white tracking-wide leading-none">
+                        SI-GAMER
+                    </h1>
+                    <p class="text-xs font-semibold text-[#8B7EA1]">
+                        Gaming Center
+                    </p>
                 </div>
             </div>
 
@@ -104,10 +108,8 @@
         <div class="w-full max-w-7xl mx-auto">
             <header class="flex justify-between items-center pb-6">
                 <div class="flex items-center space-x-3">
-                    <div class="w-7 h-7 rounded-lg bg-purple-600 flex items-center justify-center text-white text-xs">
-                        <i class="fa-solid fa-gamepad"></i>
-                    </div>
-                    <span class="font-bold text-white text-sm">GameHub</span>
+                    <x-logo size="text-2xl" />
+                    <span class="font-bold text-white text-sm">SI-Gamer</span>
                 </div>
                 <div class="flex items-center space-x-4">
                     <div class="w-7 h-7 rounded-full bg-purple-600 flex items-center justify-center text-xs font-bold text-white">
